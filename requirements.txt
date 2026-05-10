@@ -1,0 +1,3 @@
+# Runtime: o app usa apenas a biblioteca padrao do Python.
+# Build: necessario para gerar o executavel .exe.
+pyinstaller

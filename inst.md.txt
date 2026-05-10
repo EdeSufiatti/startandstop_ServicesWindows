@@ -1,0 +1,399 @@
+ Dev Environment Control Center
+Objetivo
+
+Criar uma aplicação desktop Windows moderna para gerenciamento de ambiente de desenvolvimento local.
+
+O sistema deve substituir scripts .bat e fornecer uma interface visual para controlar:
+
+Docker Desktop
+WSL
+Ollama
+Containers Docker
+Modelos Ollama
+Terminal integrado
+Logs em tempo real
+
+A aplicação deve funcionar como um "Control Center" para ambientes de desenvolvimento com IA local.
+
+Stack Tecnológica
+Desktop App
+Electron
+Node.js
+Terminal Embutido
+node-pty
+Front-end
+
+Pode usar:
+
+HTML/CSS/JS puro
+OU
+React
+
+Preferência:
+React + Vite.
+
+Estilo/UI
+
+Visual moderno semelhante a:
+
+Docker Desktop
+VSCode
+Raycast
+Warp Terminal
+
+Tema escuro por padrão.
+
+Funcionalidades Principais
+1. Dashboard Principal
+
+Ao abrir o app:
+
+detectar automaticamente status dos serviços
+atualizar interface automaticamente
+mostrar status visual em tempo real
+
+Cada serviço deve possuir um card.
+
+Exemplo:
+
+┌ Docker ─────────────────┐
+● RUNNING
+
+Containers:
+• redis-cache
+• postgres-db
+• nginx-proxy
+
+[Start]
+[Stop]
+[Restart]
+└─────────────────────────┘
+2. Serviços Monitorados
+Docker
+
+Detectar:
+
+serviço ativo
+containers ativos
+IDs dos containers
+nomes dos containers
+status
+
+Comandos:
+
+docker ps --format "{{.ID}} {{.Names}} {{.Status}}"
+
+Status do serviço:
+
+sc query com.docker.service
+WSL
+
+Detectar:
+
+status do WSL
+distros instaladas
+distros em execução
+
+Comandos:
+
+wsl -l -v
+
+Serviços:
+
+sc query LxssManager
+sc query WslService
+Ollama
+
+Detectar:
+
+serviço ativo
+modelos carregados
+modelos executando
+uso atual
+
+Comandos:
+
+ollama ps
+ollama list
+
+Serviço:
+
+sc query Ollama
+3. Indicadores Visuais
+Cores
+Verde
+
+Serviço ativo.
+
+Vermelho
+
+Serviço parado.
+
+Amarelo
+
+Inicializando.
+
+4. Atualização Automática
+
+Atualizar dashboard automaticamente a cada:
+
+2 segundos
+
+Sem necessidade de refresh manual.
+
+5. Terminal Integrado
+
+A aplicação deve possuir um terminal real embutido.
+
+Tecnologia:
+
+node-pty
+
+Objetivo:
+
+executar comandos reais
+visualizar logs
+interagir com docker/wsl/ollama
+
+Exemplo:
+
+const pty = require('node-pty')
+
+const shell = pty.spawn('powershell.exe', [], {
+  cols: 120,
+  rows: 30
+})
+6. Controles de Serviço
+
+Cada card deve possuir:
+
+Start
+Stop
+Restart
+
+Exemplo Docker:
+
+sc start com.docker.service
+sc stop com.docker.service
+7. Controle Global
+
+Botões globais:
+
+[START ALL]
+[STOP ALL]
+[RESTART ALL]
+
+Ordem recomendada:
+
+Start
+WSL
+Docker
+Ollama
+Stop
+Ollama
+Docker
+WSL
+8. Logs em Tempo Real
+
+Mostrar:
+
+logs do terminal
+logs dos containers
+erros de inicialização
+saída dos comandos
+
+Atualização live.
+
+9. Pull de Modelos Ollama
+
+Tela para baixar modelos.
+
+Campo:
+
+Nome do modelo
+
+Botão:
+
+[Download]
+
+Executa:
+
+ollama pull nome_modelo
+
+Exemplos:
+
+deepseek-r1
+llama3
+qwen3
+mistral
+codellama
+gemma3
+phi4
+10. Containers Docker
+
+Mostrar:
+
+ID
+Nome
+Status
+Porta
+Uso básico
+
+Permitir:
+
+start
+stop
+restart
+11. Arquitetura
+
+Estrutura:
+
+project/
+├── electron/
+│   ├── main.js
+│   ├── preload.js
+│
+├── renderer/
+│   ├── index.html
+│   ├── app.jsx
+│   ├── components/
+│   ├── services/
+│   ├── styles/
+│
+├── backend/
+│   ├── docker.js
+│   ├── wsl.js
+│   ├── ollama.js
+│   ├── terminal.js
+│
+├── package.json
+12. Comunicação Electron
+
+Usar:
+
+IPC
+
+Fluxo:
+
+Renderer <-> Preload <-> Main Process
+
+Nunca executar comandos shell diretamente no renderer.
+
+13. Segurança
+
+Obrigatório:
+
+contextIsolation = true
+nodeIntegration = false
+14. Funcionalidades Futuras
+
+Preparar arquitetura para:
+
+Redis monitor
+PostgreSQL monitor
+Oracle DB monitor
+GPU monitor
+RAM monitor
+CPU monitor
+Docker Compose stacks
+múltiplos ambientes
+perfis salvos
+startup automático
+minimizar para tray
+auto restart de serviços
+monitoramento de GPU NVIDIA
+integração com Kubernetes
+15. UI/UX
+
+Objetivos:
+
+extremamente responsivo
+visual moderno
+sem piscadas
+atualização suave
+UX parecida com aplicações profissionais
+
+Referências:
+
+Docker Desktop
+VSCode
+Portainer
+Lens
+Warp Terminal
+16. Requisitos Técnicos
+Compatibilidade
+
+Windows 10 e 11.
+
+Shell
+
+PowerShell.
+
+Execução
+
+Executável .exe.
+
+17. Build
+
+Gerar instalador:
+
+DevManagerSetup.exe
+
+Ferramenta:
+
+electron-builder
+18. Dependências Esperadas
+npm install electron
+npm install react
+npm install vite
+npm install node-pty
+npm install xterm
+npm install xterm-addon-fit
+npm install systeminformation
+npm install electron-builder
+19. Terminal Visual
+
+Usar:
+
+xterm.js
+
+Objetivo:
+
+terminal bonito
+scroll
+seleção de texto
+suporte ANSI
+20. Comandos Importantes
+Docker
+docker ps
+docker stats
+docker images
+WSL
+wsl -l -v
+wsl --shutdown
+Ollama
+ollama ps
+ollama list
+ollama pull
+21. Comportamento Esperado
+
+Ao abrir o app:
+
+verificar todos os serviços
+pintar cards automaticamente
+carregar containers
+carregar modelos
+abrir terminal funcional
+iniciar monitoramento contínuo
+
+Sem intervenção do usuário.
+
+22. Diferencial do Projeto
+
+O objetivo NÃO é apenas um launcher.
+
+O sistema deve funcionar como um:
+
+AI + DevOps Environment Control Center
+
+com gerenciamento visual centralizado do ambiente local de desenvolvimento e IA.
